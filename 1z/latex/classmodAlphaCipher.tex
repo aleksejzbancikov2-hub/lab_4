@@ -1,0 +1,452 @@
+\doxysection{Класс mod\+Alpha\+Cipher}
+\hypertarget{classmodAlphaCipher}{}\label{classmodAlphaCipher}\index{modAlphaCipher@{modAlphaCipher}}
+
+
+Класс для шифрования и расшифрования текста методом Гронсвельда  
+
+
+
+
+{\ttfamily \#include $<$mod\+Alpha\+Cipher.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b}{mod\+Alpha\+Cipher}} ()=delete
+\begin{DoxyCompactList}\small\item\em Удаленный конструктор по умолчанию \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classmodAlphaCipher_a5e2b42f76c91038870412d0b14d31544}{mod\+Alpha\+Cipher}} (const wstring \&skey)
+\begin{DoxyCompactList}\small\item\em Конструктор с установкой ключа шифрования \end{DoxyCompactList}\item 
+wstring \mbox{\hyperlink{classmodAlphaCipher_ad540be3199da225a63a9589ca62347ce}{encrypt}} (const wstring \&open\+\_\+text)
+\begin{DoxyCompactList}\small\item\em Шифрует открытый текст \end{DoxyCompactList}\item 
+wstring \mbox{\hyperlink{classmodAlphaCipher_ae7880f197cbe27f8659455cc4c9020fb}{decrypt}} (const wstring \&cipher\+\_\+text)
+\begin{DoxyCompactList}\small\item\em Расшифровывает зашифрованный текст \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые члены}
+\begin{DoxyCompactItemize}
+\item 
+vector$<$ int $>$ \mbox{\hyperlink{classmodAlphaCipher_a2abdae53ae554f35e97332145ef201e1}{convert}} (const wstring \&s)
+\begin{DoxyCompactList}\small\item\em Преобразует строку в вектор числовых позиций \end{DoxyCompactList}\item 
+wstring \mbox{\hyperlink{classmodAlphaCipher_a247b687296399baaa09f96ce43def048}{convert}} (const vector$<$ int $>$ \&v)
+\begin{DoxyCompactList}\small\item\em Преобразует вектор числовых позиций обратно в строку \end{DoxyCompactList}\item 
+wstring \mbox{\hyperlink{classmodAlphaCipher_a04bfb1ece1711a22ec160baeebe1824f}{get\+Valid\+Key}} (const wstring \&s)
+\begin{DoxyCompactList}\small\item\em Проверяет и нормализует ключ шифрования \end{DoxyCompactList}\item 
+wstring \mbox{\hyperlink{classmodAlphaCipher_a98ba5ee1059bc16baa07ac69eef7ad80}{get\+Valid\+Open\+Text}} (const wstring \&s)
+\begin{DoxyCompactList}\small\item\em Проверяет и нормализует открытый текст \end{DoxyCompactList}\item 
+wstring \mbox{\hyperlink{classmodAlphaCipher_acc3f1004ee00de9d0fe1af453060d66d}{get\+Valid\+Cipher\+Text}} (const wstring \&s)
+\begin{DoxyCompactList}\small\item\em Проверяет валидность зашифрованного текста \end{DoxyCompactList}\item 
+wstring \mbox{\hyperlink{classmodAlphaCipher_a3321191ce11edb1267004e6a855862d5}{to\+\_\+upper}} (const wstring \&s)
+\begin{DoxyCompactList}\small\item\em Преобразует строку к верхнему регистру \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classmodAlphaCipher_a9f83731ae4d58df14e1df3bd089d7501}\label{classmodAlphaCipher_a9f83731ae4d58df14e1df3bd089d7501} 
+wstring {\bfseries num\+Alpha} = L"{}АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"{}
+\begin{DoxyCompactList}\small\item\em Русский алфавит по порядку (33 символа) \end{DoxyCompactList}\item 
+\Hypertarget{classmodAlphaCipher_ace08758022c05ba498735fd1494254f7}\label{classmodAlphaCipher_ace08758022c05ba498735fd1494254f7} 
+map$<$ wchar\+\_\+t, int $>$ {\bfseries alpha\+Num}
+\begin{DoxyCompactList}\small\item\em Ассоциативный массив "{}символ -\/$>$ позиция в алфавите"{}. \end{DoxyCompactList}\item 
+\Hypertarget{classmodAlphaCipher_a318efb0cdcd8bc0c084097e175c2006b}\label{classmodAlphaCipher_a318efb0cdcd8bc0c084097e175c2006b} 
+vector$<$ int $>$ {\bfseries key}
+\begin{DoxyCompactList}\small\item\em Ключ шифрования в числовом представлении \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс для шифрования и расшифрования текста методом Гронсвельда 
+
+Реализует симметричное шифрование, где каждый символ открытого текста сдвигается на соответствующую позицию в ключе. Поддерживает только русский алфавит в верхнем регистре, включая букву Ё.
+
+Алгоритм работы\+:
+\begin{DoxyItemize}
+\item Текст и ключ преобразуются в числовые представления
+\item Каждый символ текста сдвигается на позицию соответствующего символа ключа
+\item Используется модульная арифметика по размеру алфавита (33 символа)
+\end{DoxyItemize}
+
+Особенности\+:
+\begin{DoxyItemize}
+\item Автоматическое преобразование строчных букв в прописные
+\item Игнорирование не-\/русских символов при шифровании
+\item Строгая валидация входных данных 
+\end{DoxyItemize}
+
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b}\label{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b} 
+\index{modAlphaCipher@{modAlphaCipher}!modAlphaCipher@{modAlphaCipher}}
+\index{modAlphaCipher@{modAlphaCipher}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{modAlphaCipher()}{modAlphaCipher()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily mod\+Alpha\+Cipher\+::mod\+Alpha\+Cipher (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+Удаленный конструктор по умолчанию 
+
+Класс требует обязательной установки ключа при создании \Hypertarget{classmodAlphaCipher_a5e2b42f76c91038870412d0b14d31544}\label{classmodAlphaCipher_a5e2b42f76c91038870412d0b14d31544} 
+\index{modAlphaCipher@{modAlphaCipher}!modAlphaCipher@{modAlphaCipher}}
+\index{modAlphaCipher@{modAlphaCipher}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{modAlphaCipher()}{modAlphaCipher()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily mod\+Alpha\+Cipher\+::mod\+Alpha\+Cipher (\begin{DoxyParamCaption}\item[{const wstring \&}]{skey }\end{DoxyParamCaption})}
+
+
+
+Конструктор с установкой ключа шифрования 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em skey} & Ключ шифрования в виде wide string \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если ключ невалиден\\
+\hline
+\end{DoxyExceptions}
+Пример использования\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\ cipher(L\textcolor{stringliteral}{"{}ПАРОЛЬ"{}});\ \textcolor{comment}{//\ Создание\ шифратора\ с\ ключом\ "{}ПАРОЛЬ"{}}}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyParams}{Аргументы}
+{\em skey} & Ключ шифрования в виде wide string \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если ключ невалиден\\
+\hline
+\end{DoxyExceptions}
+Инициализирует таблицу соответствия символов и выполняет валидацию ключа.
+
+\begin{DoxySeeAlso}{См. также}
+\doxylink{classmodAlphaCipher_a04bfb1ece1711a22ec160baeebe1824f}{get\+Valid\+Key} 
+\end{DoxySeeAlso}
+
+
+\doxysubsection{Методы}
+\Hypertarget{classmodAlphaCipher_a247b687296399baaa09f96ce43def048}\label{classmodAlphaCipher_a247b687296399baaa09f96ce43def048} 
+\index{modAlphaCipher@{modAlphaCipher}!convert@{convert}}
+\index{convert@{convert}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{convert()}{convert()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily wstring mod\+Alpha\+Cipher\+::convert (\begin{DoxyParamCaption}\item[{const vector$<$ int $>$ \&}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Преобразует вектор числовых позиций обратно в строку 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em v} & Вектор позиций символов в алфавите \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строка, восстановленная из числовых позиций
+\end{DoxyReturn}
+Обратное преобразование для получения текстового представления после операций шифрования/расшифрования.
+
+
+\begin{DoxyParams}{Аргументы}
+{\em v} & Вектор позиций символов в алфавите \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строка, восстановленная из числовых позиций
+\end{DoxyReturn}
+Выполняет обратное преобразование -\/ из числовых позиций в текстовые символы. Использует строку num\+Alpha для обратного преобразования. \Hypertarget{classmodAlphaCipher_a2abdae53ae554f35e97332145ef201e1}\label{classmodAlphaCipher_a2abdae53ae554f35e97332145ef201e1} 
+\index{modAlphaCipher@{modAlphaCipher}!convert@{convert}}
+\index{convert@{convert}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{convert()}{convert()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily vector$<$ int $>$ mod\+Alpha\+Cipher\+::convert (\begin{DoxyParamCaption}\item[{const wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Преобразует строку в вектор числовых позиций 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Входная строка для преобразования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Вектор целых чисел, представляющих позиции символов в алфавите
+\end{DoxyReturn}
+Внутренний метод, используемый для преобразования текста и ключа в числовое представление для выполнения операций шифрования.
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Входная строка для преобразования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Вектор целых чисел, представляющих позиции символов в алфавите
+\end{DoxyReturn}
+Каждый символ строки заменяется его позицией в алфавите. Использует предварительно инициализированную таблицу alpha\+Num. \Hypertarget{classmodAlphaCipher_ae7880f197cbe27f8659455cc4c9020fb}\label{classmodAlphaCipher_ae7880f197cbe27f8659455cc4c9020fb} 
+\index{modAlphaCipher@{modAlphaCipher}!decrypt@{decrypt}}
+\index{decrypt@{decrypt}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{decrypt()}{decrypt()}}
+{\footnotesize\ttfamily wstring mod\+Alpha\+Cipher\+::decrypt (\begin{DoxyParamCaption}\item[{const wstring \&}]{cipher\+\_\+text }\end{DoxyParamCaption})}
+
+
+
+Расшифровывает зашифрованный текст 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em cipher\+\_\+text} & Текст для расшифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Исходный открытый текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или содержит недопустимые символы\\
+\hline
+\end{DoxyExceptions}
+Алгоритм расшифрования\+:
+\begin{DoxyEnumerate}
+\item Валидация шифртекста
+\item Преобразование в числовые позиции
+\item Применение обратного ключа\+: (позиция\+\_\+шифртекста + 33 -\/ позиция\+\_\+ключа) mod 33
+\item Преобразование обратно в строку
+\end{DoxyEnumerate}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em cipher\+\_\+text} & Текст для расшифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Исходный открытый текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или содержит недопустимые символы\\
+\hline
+\end{DoxyExceptions}
+Выполняет обратное преобразование для восстановления исходного текста. Использует модульную арифметику для корректного обратного сдвига.
+
+\begin{DoxySeeAlso}{См. также}
+\doxylink{classmodAlphaCipher_acc3f1004ee00de9d0fe1af453060d66d}{get\+Valid\+Cipher\+Text} 
+
+\doxylink{classmodAlphaCipher_a2abdae53ae554f35e97332145ef201e1}{convert} 
+\end{DoxySeeAlso}
+\Hypertarget{classmodAlphaCipher_ad540be3199da225a63a9589ca62347ce}\label{classmodAlphaCipher_ad540be3199da225a63a9589ca62347ce} 
+\index{modAlphaCipher@{modAlphaCipher}!encrypt@{encrypt}}
+\index{encrypt@{encrypt}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{encrypt()}{encrypt()}}
+{\footnotesize\ttfamily wstring mod\+Alpha\+Cipher\+::encrypt (\begin{DoxyParamCaption}\item[{const wstring \&}]{open\+\_\+text }\end{DoxyParamCaption})}
+
+
+
+Шифрует открытый текст 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em open\+\_\+text} & Текст для шифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Зашифрованная строка в верхнем регистре 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или не содержит русских букв\\
+\hline
+\end{DoxyExceptions}
+Алгоритм шифрования\+:
+\begin{DoxyEnumerate}
+\item Валидация и нормализация текста
+\item Преобразование в числовые позиции
+\item Применение ключа\+: (позиция\+\_\+текста + позиция\+\_\+ключа) mod 33
+\item Преобразование обратно в строку
+\end{DoxyEnumerate}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em open\+\_\+text} & Текст для шифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Зашифрованная строка в верхнем регистре 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или не содержит русских букв\\
+\hline
+\end{DoxyExceptions}
+Выполняет преобразование текста через алгоритм Гронсвельда. Ключ применяется циклически к каждому символу текста.
+
+\begin{DoxySeeAlso}{См. также}
+\doxylink{classmodAlphaCipher_a98ba5ee1059bc16baa07ac69eef7ad80}{get\+Valid\+Open\+Text} 
+
+\doxylink{classmodAlphaCipher_a2abdae53ae554f35e97332145ef201e1}{convert} 
+\end{DoxySeeAlso}
+\Hypertarget{classmodAlphaCipher_acc3f1004ee00de9d0fe1af453060d66d}\label{classmodAlphaCipher_acc3f1004ee00de9d0fe1af453060d66d} 
+\index{modAlphaCipher@{modAlphaCipher}!getValidCipherText@{getValidCipherText}}
+\index{getValidCipherText@{getValidCipherText}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{getValidCipherText()}{getValidCipherText()}}
+{\footnotesize\ttfamily wstring mod\+Alpha\+Cipher\+::get\+Valid\+Cipher\+Text (\begin{DoxyParamCaption}\item[{const wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Проверяет валидность зашифрованного текста 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Зашифрованный текст для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный зашифрованный текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или содержит недопустимые символы\\
+\hline
+\end{DoxyExceptions}
+Требования к шифртексту\+:
+\begin{DoxyItemize}
+\item Должен содержать только русские буквы в верхнем регистре
+\item Должен включать букву Ё
+\item Не должен содержать пробелов, знаков препинания, цифр
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Зашифрованный текст для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный зашифрованный текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или содержит недопустимые символы\\
+\hline
+\end{DoxyExceptions}
+Проверяет что шифртекст содержит только русские прописные буквы, включая букву Ё. Не допускает наличие других символов. \Hypertarget{classmodAlphaCipher_a04bfb1ece1711a22ec160baeebe1824f}\label{classmodAlphaCipher_a04bfb1ece1711a22ec160baeebe1824f} 
+\index{modAlphaCipher@{modAlphaCipher}!getValidKey@{getValidKey}}
+\index{getValidKey@{getValidKey}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{getValidKey()}{getValidKey()}}
+{\footnotesize\ttfamily wstring mod\+Alpha\+Cipher\+::get\+Valid\+Key (\begin{DoxyParamCaption}\item[{const wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Проверяет и нормализует ключ шифрования 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Исходный ключ \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный ключ в верхнем регистре 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если ключ пуст или содержит недопустимые символы\\
+\hline
+\end{DoxyExceptions}
+Требования к ключу\+:
+\begin{DoxyItemize}
+\item Не должен быть пустым
+\item Должен содержать только русские буквы
+\item Автоматически преобразует строчные буквы в прописные
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Исходный ключ \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный ключ в верхнем регистре 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если ключ пуст или содержит недопустимые символы\\
+\hline
+\end{DoxyExceptions}
+Выполняет следующие проверки\+:
+\begin{DoxyItemize}
+\item Наличие ключа (не пустая строка)
+\item Соответствие символов русскому алфавиту
+\item Автоматическое преобразование строчных букв в прописные 
+\end{DoxyItemize}\Hypertarget{classmodAlphaCipher_a98ba5ee1059bc16baa07ac69eef7ad80}\label{classmodAlphaCipher_a98ba5ee1059bc16baa07ac69eef7ad80} 
+\index{modAlphaCipher@{modAlphaCipher}!getValidOpenText@{getValidOpenText}}
+\index{getValidOpenText@{getValidOpenText}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{getValidOpenText()}{getValidOpenText()}}
+{\footnotesize\ttfamily wstring mod\+Alpha\+Cipher\+::get\+Valid\+Open\+Text (\begin{DoxyParamCaption}\item[{const wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Проверяет и нормализует открытый текст 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Исходный открытый текст \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный открытый текст в верхнем регистре 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или не содержит русских букв\\
+\hline
+\end{DoxyExceptions}
+Особенности обработки\+:
+\begin{DoxyItemize}
+\item Не-\/русские символы игнорируются
+\item Все русские буквы преобразуются к верхнему регистру
+\item Поддерживаются как прописные, так и строчные русские буквы
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Исходный открытый текст \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный открытый текст в верхнем регистре 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или не содержит русских букв\\
+\hline
+\end{DoxyExceptions}
+Фильтрует текст, оставляя только русские буквы и преобразуя их к верхнему регистру. Игнорирует не-\/русские символы. \Hypertarget{classmodAlphaCipher_a3321191ce11edb1267004e6a855862d5}\label{classmodAlphaCipher_a3321191ce11edb1267004e6a855862d5} 
+\index{modAlphaCipher@{modAlphaCipher}!to\_upper@{to\_upper}}
+\index{to\_upper@{to\_upper}!modAlphaCipher@{modAlphaCipher}}
+\doxysubsubsection{\texorpdfstring{to\_upper()}{to\_upper()}}
+{\footnotesize\ttfamily wstring mod\+Alpha\+Cipher\+::to\+\_\+upper (\begin{DoxyParamCaption}\item[{const wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Преобразует строку к верхнему регистру 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Исходная строка \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строка в верхнем регистре
+\end{DoxyReturn}
+Преобразует русские строчные буквы в прописные, включая специальную обработку для буквы Ё.
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Исходная строка \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строка в верхнем регистре
+\end{DoxyReturn}
+Преобразует русские строчные буквы в прописные, включая специальную обработку для буквы Ё. Не-\/русские символы остаются без изменений. 
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{modAlphaCipher_8h}{mod\+Alpha\+Cipher.\+h}}\item 
+\mbox{\hyperlink{modAlphaCipher_8cpp}{mod\+Alpha\+Cipher.\+cpp}}\end{DoxyCompactItemize}

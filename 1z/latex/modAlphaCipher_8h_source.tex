@@ -1,0 +1,57 @@
+\doxysection{mod\+Alpha\+Cipher.\+h}
+\hypertarget{modAlphaCipher_8h_source}{}\label{modAlphaCipher_8h_source}\mbox{\hyperlink{modAlphaCipher_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <codecvt>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <locale>}}
+\DoxyCodeLine{00020\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classcipher__error}{cipher\_error}}\ :\ \textcolor{keyword}{public}\ invalid\_argument}
+\DoxyCodeLine{00032\ \{}
+\DoxyCodeLine{00033\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classcipher__error_a9ba2f81af463a8ff742881d6bfcbd93f}{cipher\_error}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ what\_arg)}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ :\ invalid\_argument(what\_arg)}
+\DoxyCodeLine{00040\ \ \ \ \ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \}}
+\DoxyCodeLine{00042\ \ \ \ \ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classcipher__error_a18cf27d9c2cd2538d3cb8f17e9a55f3e}{cipher\_error}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ what\_arg)}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ :\ invalid\_argument(what\_arg)}
+\DoxyCodeLine{00049\ \ \ \ \ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \}}
+\DoxyCodeLine{00051\ \};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00071\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}}
+\DoxyCodeLine{00072\ \{}
+\DoxyCodeLine{00073\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00074\ \ \ \ \ wstring\ \mbox{\hyperlink{classmodAlphaCipher_a9f83731ae4d58df14e1df3bd089d7501}{numAlpha}}\ =\ L\textcolor{stringliteral}{"{}АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"{}};\ }
+\DoxyCodeLine{00075\ \ \ \ \ map<wchar\_t,\ int>\ \mbox{\hyperlink{classmodAlphaCipher_ace08758022c05ba498735fd1494254f7}{alphaNum}};\ }
+\DoxyCodeLine{00076\ \ \ \ \ vector<int>\ \mbox{\hyperlink{classmodAlphaCipher_a318efb0cdcd8bc0c084097e175c2006b}{key}};\ }
+\DoxyCodeLine{00077\ \ \ \ \ }
+\DoxyCodeLine{00086\ \ \ \ \ vector<int>\ \mbox{\hyperlink{classmodAlphaCipher_a2abdae53ae554f35e97332145ef201e1}{convert}}(\textcolor{keyword}{const}\ wstring\&\ s);}
+\DoxyCodeLine{00087\ \ \ \ \ }
+\DoxyCodeLine{00096\ \ \ \ \ wstring\ \mbox{\hyperlink{classmodAlphaCipher_a2abdae53ae554f35e97332145ef201e1}{convert}}(\textcolor{keyword}{const}\ vector<int>\&\ v);}
+\DoxyCodeLine{00097\ \ \ \ \ }
+\DoxyCodeLine{00109\ \ \ \ \ wstring\ \mbox{\hyperlink{classmodAlphaCipher_a04bfb1ece1711a22ec160baeebe1824f}{getValidKey}}(\textcolor{keyword}{const}\ wstring\&\ s);}
+\DoxyCodeLine{00110\ \ \ \ \ }
+\DoxyCodeLine{00122\ \ \ \ \ wstring\ \mbox{\hyperlink{classmodAlphaCipher_a98ba5ee1059bc16baa07ac69eef7ad80}{getValidOpenText}}(\textcolor{keyword}{const}\ wstring\&\ s);}
+\DoxyCodeLine{00123\ \ \ \ \ }
+\DoxyCodeLine{00135\ \ \ \ \ wstring\ \mbox{\hyperlink{classmodAlphaCipher_acc3f1004ee00de9d0fe1af453060d66d}{getValidCipherText}}(\textcolor{keyword}{const}\ wstring\&\ s);}
+\DoxyCodeLine{00136\ \ \ \ \ }
+\DoxyCodeLine{00145\ \ \ \ \ wstring\ \mbox{\hyperlink{classmodAlphaCipher_a3321191ce11edb1267004e6a855862d5}{to\_upper}}(\textcolor{keyword}{const}\ wstring\&\ s);}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00152\ \ \ \ \ \mbox{\hyperlink{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b}{modAlphaCipher}}()\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00153\ \ \ \ \ }
+\DoxyCodeLine{00164\ \ \ \ \ \mbox{\hyperlink{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b}{modAlphaCipher}}(\textcolor{keyword}{const}\ wstring\&\ skey);}
+\DoxyCodeLine{00165\ \ \ \ \ }
+\DoxyCodeLine{00178\ \ \ \ \ wstring\ \mbox{\hyperlink{classmodAlphaCipher_ad540be3199da225a63a9589ca62347ce}{encrypt}}(\textcolor{keyword}{const}\ wstring\&\ open\_text);}
+\DoxyCodeLine{00179\ \ \ \ \ }
+\DoxyCodeLine{00192\ \ \ \ \ wstring\ \mbox{\hyperlink{classmodAlphaCipher_ae7880f197cbe27f8659455cc4c9020fb}{decrypt}}(\textcolor{keyword}{const}\ wstring\&\ cipher\_text);}
+\DoxyCodeLine{00193\ \};}
+
+\end{DoxyCode}

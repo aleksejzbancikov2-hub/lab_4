@@ -1,0 +1,51 @@
+\doxysection{Файл mod\+Alpha\+Cipher.\+cpp}
+\hypertarget{modAlphaCipher_8cpp}{}\label{modAlphaCipher_8cpp}\index{modAlphaCipher.cpp@{modAlphaCipher.cpp}}
+
+
+Реализация класса шифрования методом Гронсвельда  
+
+
+{\ttfamily \#include "{}mod\+Alpha\+Cipher.\+h"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+Граф включаемых заголовочных файлов для mod\+Alpha\+Cipher.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{modAlphaCipher_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Переменные}
+\begin{DoxyCompactItemize}
+\item 
+wstring\+\_\+convert$<$ codecvt\+\_\+utf8$<$ wchar\+\_\+t $>$, wchar\+\_\+t $>$ \mbox{\hyperlink{modAlphaCipher_8cpp_ad8839f0298193397a30fb9cbc98cf97d}{codec}}
+\begin{DoxyCompactList}\small\item\em Глобальный конвертер для преобразования между std\+::string и std\+::wstring. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Реализация класса шифрования методом Гронсвельда 
+
+Содержит реализацию всех методов класса \doxylink{classmodAlphaCipher}{mod\+Alpha\+Cipher}. Включает преобразование текста, валидацию данных и алгоритмы шифрования/расшифрования. \begin{DoxyAuthor}{Автор}
+Жбанчиков 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Дата}
+2025 
+\end{DoxyDate}
+\begin{DoxyVersion}{Версия}
+1.\+0 
+\end{DoxyVersion}
+
+
+\doxysubsection{Переменные}
+\Hypertarget{modAlphaCipher_8cpp_ad8839f0298193397a30fb9cbc98cf97d}\label{modAlphaCipher_8cpp_ad8839f0298193397a30fb9cbc98cf97d} 
+\index{modAlphaCipher.cpp@{modAlphaCipher.cpp}!codec@{codec}}
+\index{codec@{codec}!modAlphaCipher.cpp@{modAlphaCipher.cpp}}
+\doxysubsubsection{\texorpdfstring{codec}{codec}}
+{\footnotesize\ttfamily wstring\+\_\+convert$<$codecvt\+\_\+utf8$<$wchar\+\_\+t$>$, wchar\+\_\+t$>$ codec}
+
+
+
+Глобальный конвертер для преобразования между std\+::string и std\+::wstring. 
+
+Используется для работы с русскими символами в UTF-\/8 кодировке. Обеспечивает корректное преобразование между многобайтовыми и широкими строками. 

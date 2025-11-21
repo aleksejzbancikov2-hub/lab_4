@@ -1,0 +1,141 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tabl: Исходный файл TableRouteCipher.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Tabl<span id="projectnumber">&#160;1.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">TableRouteCipher.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="TableRouteCipher_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;map&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">using namespace </span>std;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classcipher__error.html">   27</a></span><span class="keyword">class </span><a class="code hl_class" href="classcipher__error.html">cipher_error</a> : <span class="keyword">public</span> invalid_argument {</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="}">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classcipher__error.html#a9ba2f81af463a8ff742881d6bfcbd93f">   33</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classcipher__error.html#a9ba2f81af463a8ff742881d6bfcbd93f">cipher_error</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; what_arg)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        : invalid_argument(what_arg) {}</div>
+</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    </div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="}">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classcipher__error.html#a18cf27d9c2cd2538d3cb8f17e9a55f3e">   40</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classcipher__error.html#a18cf27d9c2cd2538d3cb8f17e9a55f3e">cipher_error</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* what_arg)</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        : invalid_argument(what_arg) {}</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>};</div>
+</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="foldopen" id="foldopen00063" data-start="{" data-end="};">
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classCipher.html">   63</a></span><span class="keyword">class </span><a class="code hl_class" href="classCipher.html">Cipher</a> {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classCipher.html#a15e421257e8944e9a79a80d4bfce49aa">   65</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="classCipher.html#a15e421257e8944e9a79a80d4bfce49aa">key</a>; </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keyword">inline</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classCipher.html#ac4e25c059df480cff62202fdd7eb9443">getValidKey</a>(<span class="keywordtype">int</span> <a class="code hl_variable" href="classCipher.html#a15e421257e8944e9a79a80d4bfce49aa">key</a>, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; Text);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keyword">inline</span> <span class="keywordtype">string</span> <a class="code hl_function" href="classCipher.html#a896c50a76b4f4f017d6f1093c78e2a75">getValidOpenText</a>(<span class="keywordtype">string</span>&amp; s);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keyword">inline</span> <span class="keywordtype">string</span> <a class="code hl_function" href="classCipher.html#a781eb21a5c6ade296f04f5d77c21ab7b">getValidCipherText</a>(<span class="keywordtype">string</span>&amp; s, <span class="keywordtype">string</span>&amp; open_text);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classCipher.html#ae728d0917db639dd49638a268298391f">  113</a></span>    <a class="code hl_function" href="classCipher.html#ae728d0917db639dd49638a268298391f">Cipher</a>() = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <a class="code hl_function" href="classCipher.html#ae728d0917db639dd49638a268298391f">Cipher</a>(<span class="keywordtype">int</span> skey, <span class="keywordtype">string</span> text);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordtype">string</span> <a class="code hl_function" href="classCipher.html#ad7382f76278da24d07997811f8d39805">encryption</a>(<span class="keywordtype">string</span>&amp; text);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keywordtype">string</span> <a class="code hl_function" href="classCipher.html#a19118ae3179877c32934962fb92254fe">transcript</a>(<span class="keywordtype">string</span>&amp; text, <span class="keywordtype">string</span>&amp; open_text);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>};</div>
+</div>
+<div class="ttc" id="aclassCipher_html"><div class="ttname"><a href="classCipher.html">Cipher</a></div><div class="ttdoc">Класс для шифрования методом маршрутной перестановки</div><div class="ttdef"><b>Definition</b> TableRouteCipher.h:63</div></div>
+<div class="ttc" id="aclassCipher_html_a15e421257e8944e9a79a80d4bfce49aa"><div class="ttname"><a href="classCipher.html#a15e421257e8944e9a79a80d4bfce49aa">Cipher::key</a></div><div class="ttdeci">int key</div><div class="ttdoc">Ключ шифрования - количество столбцов в таблице</div><div class="ttdef"><b>Definition</b> TableRouteCipher.h:65</div></div>
+<div class="ttc" id="aclassCipher_html_a19118ae3179877c32934962fb92254fe"><div class="ttname"><a href="classCipher.html#a19118ae3179877c32934962fb92254fe">Cipher::transcript</a></div><div class="ttdeci">string transcript(string &amp;text, string &amp;open_text)</div><div class="ttdoc">Расшифровывает зашифрованный текст</div><div class="ttdef"><b>Definition</b> TableRouteCipher.cpp:127</div></div>
+<div class="ttc" id="aclassCipher_html_a781eb21a5c6ade296f04f5d77c21ab7b"><div class="ttname"><a href="classCipher.html#a781eb21a5c6ade296f04f5d77c21ab7b">Cipher::getValidCipherText</a></div><div class="ttdeci">string getValidCipherText(string &amp;s, string &amp;open_text)</div><div class="ttdoc">Проверяет валидность зашифрованного текста</div><div class="ttdef"><b>Definition</b> TableRouteCipher.cpp:102</div></div>
+<div class="ttc" id="aclassCipher_html_a896c50a76b4f4f017d6f1093c78e2a75"><div class="ttname"><a href="classCipher.html#a896c50a76b4f4f017d6f1093c78e2a75">Cipher::getValidOpenText</a></div><div class="ttdeci">string getValidOpenText(string &amp;s)</div><div class="ttdoc">Проверяет и нормализует открытый текст</div><div class="ttdef"><b>Definition</b> TableRouteCipher.cpp:182</div></div>
+<div class="ttc" id="aclassCipher_html_ac4e25c059df480cff62202fdd7eb9443"><div class="ttname"><a href="classCipher.html#ac4e25c059df480cff62202fdd7eb9443">Cipher::getValidKey</a></div><div class="ttdeci">int getValidKey(int key, const string &amp;Text)</div><div class="ttdoc">Проверяет валидность ключа шифрования</div><div class="ttdef"><b>Definition</b> TableRouteCipher.cpp:211</div></div>
+<div class="ttc" id="aclassCipher_html_ad7382f76278da24d07997811f8d39805"><div class="ttname"><a href="classCipher.html#ad7382f76278da24d07997811f8d39805">Cipher::encryption</a></div><div class="ttdeci">string encryption(string &amp;text)</div><div class="ttdoc">Шифрует открытый текст методом маршрутной перестановки</div><div class="ttdef"><b>Definition</b> TableRouteCipher.cpp:49</div></div>
+<div class="ttc" id="aclassCipher_html_ae728d0917db639dd49638a268298391f"><div class="ttname"><a href="classCipher.html#ae728d0917db639dd49638a268298391f">Cipher::Cipher</a></div><div class="ttdeci">Cipher()=delete</div><div class="ttdoc">Удаленный конструктор по умолчанию</div></div>
+<div class="ttc" id="aclasscipher__error_html"><div class="ttname"><a href="classcipher__error.html">cipher_error</a></div><div class="ttdoc">Класс исключений для ошибок шифрования</div><div class="ttdef"><b>Definition</b> TableRouteCipher.h:27</div></div>
+<div class="ttc" id="aclasscipher__error_html_a18cf27d9c2cd2538d3cb8f17e9a55f3e"><div class="ttname"><a href="classcipher__error.html#a18cf27d9c2cd2538d3cb8f17e9a55f3e">cipher_error::cipher_error</a></div><div class="ttdeci">cipher_error(const char *what_arg)</div><div class="ttdoc">Конструктор с C-строкой</div><div class="ttdef"><b>Definition</b> TableRouteCipher.h:40</div></div>
+<div class="ttc" id="aclasscipher__error_html_a9ba2f81af463a8ff742881d6bfcbd93f"><div class="ttname"><a href="classcipher__error.html#a9ba2f81af463a8ff742881d6bfcbd93f">cipher_error::cipher_error</a></div><div class="ttdeci">cipher_error(const string &amp;what_arg)</div><div class="ttdoc">Конструктор с строковым параметром</div><div class="ttdef"><b>Definition</b> TableRouteCipher.h:33</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

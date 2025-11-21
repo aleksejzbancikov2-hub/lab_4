@@ -1,0 +1,137 @@
+\doxysection{Файл main.\+cpp}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{main.cpp@{main.cpp}}
+
+
+Демонстрационная программа для тестирования шифра Гронсвельда  
+
+
+{\ttfamily \#include "{}mod\+Alpha\+Cipher.\+h"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$locale$>$}\newline
+{\ttfamily \#include $<$codecvt$>$}\newline
+Граф включаемых заголовочных файлов для main.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+wstring \mbox{\hyperlink{main_8cpp_a24fe08b3438595c2d360524c91f740f1}{string\+\_\+to\+\_\+wstring}} (const string \&str)
+\begin{DoxyCompactList}\small\item\em Преобразует std\+::string в std\+::wstring. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{main_8cpp_ac9dfa37313f4fbe6da6208c037434345}{wstring\+\_\+to\+\_\+string}} (const wstring \&wstr)
+\begin{DoxyCompactList}\small\item\em Преобразует std\+::wstring в std\+::string. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8cpp_a9c2b91e23a8fe2d27f38d87ae8b286b9}{check}} (const string \&Text, const string \&key, const bool destruct\+Cipher\+Text=false)
+\begin{DoxyCompactList}\small\item\em Тестирует работу шифра с заданными параметрами \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Главная функция программы \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Демонстрационная программа для тестирования шифра Гронсвельда 
+
+Содержит функции для тестирования работы класса \doxylink{classmodAlphaCipher}{mod\+Alpha\+Cipher} с различными входными данными и обработкой исключений. \begin{DoxyAuthor}{Автор}
+Жбанчиков 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Дата}
+2025 
+\end{DoxyDate}
+\begin{DoxyVersion}{Версия}
+1.\+0 
+\end{DoxyVersion}
+
+
+\doxysubsection{Функции}
+\Hypertarget{main_8cpp_a9c2b91e23a8fe2d27f38d87ae8b286b9}\label{main_8cpp_a9c2b91e23a8fe2d27f38d87ae8b286b9} 
+\index{main.cpp@{main.cpp}!check@{check}}
+\index{check@{check}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{check()}{check()}}
+{\footnotesize\ttfamily void check (\begin{DoxyParamCaption}\item[{const string \&}]{Text,  }\item[{const string \&}]{key,  }\item[{const bool}]{destruct\+Cipher\+Text = {\ttfamily false} }\end{DoxyParamCaption})}
+
+
+
+Тестирует работу шифра с заданными параметрами 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em Text} & Открытый текст для шифрования \\
+\hline
+{\em key} & Ключ шифрования \\
+\hline
+{\em destruct\+Cipher\+Text} & Флаг для тестирования обработки ошибок (опционально)\\
+\hline
+\end{DoxyParams}
+Выполняет полный цикл шифрования и расшифрования\+:
+\begin{DoxyEnumerate}
+\item Проверяет входные данные
+\item Создает объект шифратора
+\item Шифрует текст
+\item При необходимости модифицирует шифртекст для тестирования ошибок
+\item Расшифровывает текст
+\item Выводит результаты
+\end{DoxyEnumerate}
+
+\begin{DoxyNote}{Заметки}
+Если destruct\+Cipher\+Text = true, модифицирует шифртекст для тестирования обработки некорректных данных при расшифровании. 
+\end{DoxyNote}
+\Hypertarget{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Главная функция программы 
+
+\begin{DoxyReturn}{Возвращает}
+Код возврата\+: 0 при успешном выполнении
+\end{DoxyReturn}
+Выполняет серию тестов шифра с различными входными данными\+:
+\begin{DoxyItemize}
+\item Корректные тексты и ключи
+\item Пустые ключи
+\item Тексты с цифрами и английскими буквами
+\item Намеренно испорченные шифртексты
+\end{DoxyItemize}
+
+Тестовые сценарии покрывают основные случаи использования и обработку исключительных ситуаций. \Hypertarget{main_8cpp_a24fe08b3438595c2d360524c91f740f1}\label{main_8cpp_a24fe08b3438595c2d360524c91f740f1} 
+\index{main.cpp@{main.cpp}!string\_to\_wstring@{string\_to\_wstring}}
+\index{string\_to\_wstring@{string\_to\_wstring}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{string\_to\_wstring()}{string\_to\_wstring()}}
+{\footnotesize\ttfamily wstring string\+\_\+to\+\_\+wstring (\begin{DoxyParamCaption}\item[{const string \&}]{str }\end{DoxyParamCaption})}
+
+
+
+Преобразует std\+::string в std\+::wstring. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em str} & Строка для преобразования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Wide string в кодировке UTF-\/8
+\end{DoxyReturn}
+Используется для корректной работы с русскими символами. \Hypertarget{main_8cpp_ac9dfa37313f4fbe6da6208c037434345}\label{main_8cpp_ac9dfa37313f4fbe6da6208c037434345} 
+\index{main.cpp@{main.cpp}!wstring\_to\_string@{wstring\_to\_string}}
+\index{wstring\_to\_string@{wstring\_to\_string}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{wstring\_to\_string()}{wstring\_to\_string()}}
+{\footnotesize\ttfamily string wstring\+\_\+to\+\_\+string (\begin{DoxyParamCaption}\item[{const wstring \&}]{wstr }\end{DoxyParamCaption})}
+
+
+
+Преобразует std\+::wstring в std\+::string. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em wstr} & Wide string для преобразования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строка в кодировке UTF-\/8
+\end{DoxyReturn}
+Используется для вывода wide string в стандартный поток. 

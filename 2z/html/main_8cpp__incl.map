@@ -1,0 +1,15 @@
+<map id="main.cpp" name="main.cpp">
+<area shape="rect" id="Node000001" title="Демонстрационная программа для тестирования шифра маршрутной перестановки" alt="" coords="72,5,155,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,85,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,33,68,70,64,67,100,29"/>
+<area shape="rect" id="Node000003" href="$TableRouteCipher_8h.html" title="Заголовочный файл для класса шифрования методом маршрутной перестановки" alt="" coords="109,79,256,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="127,29,164,67,160,71,123,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="36,152,87,177"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="165,106,94,147,91,143,162,102"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="111,152,169,177"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="178,106,156,142,152,139,173,103"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="194,152,257,177"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="192,103,214,139,209,142,187,106"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="281,152,367,177"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="207,102,290,143,288,148,204,106"/>
+</map>

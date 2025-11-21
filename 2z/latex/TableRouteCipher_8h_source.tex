@@ -1,0 +1,41 @@
+\doxysection{Table\+Route\+Cipher.\+h}
+\hypertarget{TableRouteCipher_8h_source}{}\label{TableRouteCipher_8h_source}\mbox{\hyperlink{TableRouteCipher_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{00017\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classcipher__error}{cipher\_error}}\ :\ \textcolor{keyword}{public}\ invalid\_argument\ \{}
+\DoxyCodeLine{00028\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classcipher__error_a9ba2f81af463a8ff742881d6bfcbd93f}{cipher\_error}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ what\_arg)}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ :\ invalid\_argument(what\_arg)\ \{\}}
+\DoxyCodeLine{00035\ \ \ \ \ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classcipher__error_a18cf27d9c2cd2538d3cb8f17e9a55f3e}{cipher\_error}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ what\_arg)}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ :\ invalid\_argument(what\_arg)\ \{\}}
+\DoxyCodeLine{00042\ \};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00063\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classCipher}{Cipher}}\ \{}
+\DoxyCodeLine{00064\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classCipher_a15e421257e8944e9a79a80d4bfce49aa}{key}};\ }
+\DoxyCodeLine{00066\ \ \ \ \ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classCipher_ac4e25c059df480cff62202fdd7eb9443}{getValidKey}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{classCipher_a15e421257e8944e9a79a80d4bfce49aa}{key}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ Text);}
+\DoxyCodeLine{00080\ \ \ \ \ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classCipher_a896c50a76b4f4f017d6f1093c78e2a75}{getValidOpenText}}(\textcolor{keywordtype}{string}\&\ s);}
+\DoxyCodeLine{00093\ \ \ \ \ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classCipher_a781eb21a5c6ade296f04f5d77c21ab7b}{getValidCipherText}}(\textcolor{keywordtype}{string}\&\ s,\ \textcolor{keywordtype}{string}\&\ open\_text);}
+\DoxyCodeLine{00107\ \ \ \ \ }
+\DoxyCodeLine{00108\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00113\ \ \ \ \ \mbox{\hyperlink{classCipher_ae728d0917db639dd49638a268298391f}{Cipher}}()\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00114\ \ \ \ \ }
+\DoxyCodeLine{00126\ \ \ \ \ \mbox{\hyperlink{classCipher_ae728d0917db639dd49638a268298391f}{Cipher}}(\textcolor{keywordtype}{int}\ skey,\ \textcolor{keywordtype}{string}\ text);}
+\DoxyCodeLine{00127\ \ \ \ \ }
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classCipher_ad7382f76278da24d07997811f8d39805}{encryption}}(\textcolor{keywordtype}{string}\&\ text);}
+\DoxyCodeLine{00147\ \ \ \ \ }
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classCipher_a19118ae3179877c32934962fb92254fe}{transcript}}(\textcolor{keywordtype}{string}\&\ text,\ \textcolor{keywordtype}{string}\&\ open\_text);}
+\DoxyCodeLine{00163\ \};}
+
+\end{DoxyCode}

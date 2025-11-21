@@ -1,0 +1,412 @@
+\doxysection{Класс Cipher}
+\hypertarget{classCipher}{}\label{classCipher}\index{Cipher@{Cipher}}
+
+
+Класс для шифрования методом маршрутной перестановки  
+
+
+
+
+{\ttfamily \#include $<$Table\+Route\+Cipher.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classCipher_ae728d0917db639dd49638a268298391f}{Cipher}} ()=delete
+\begin{DoxyCompactList}\small\item\em Удаленный конструктор по умолчанию \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classCipher_a0e48ed28c43a349aae6dc6bf5c6bb875}{Cipher}} (int skey, string text)
+\begin{DoxyCompactList}\small\item\em Конструктор с установкой ключа шифрования \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{classCipher_ad7382f76278da24d07997811f8d39805}{encryption}} (string \&text)
+\begin{DoxyCompactList}\small\item\em Шифрует открытый текст методом маршрутной перестановки \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{classCipher_a19118ae3179877c32934962fb92254fe}{transcript}} (string \&text, string \&open\+\_\+text)
+\begin{DoxyCompactList}\small\item\em Расшифровывает зашифрованный текст \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые члены}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classCipher_ac4e25c059df480cff62202fdd7eb9443}{get\+Valid\+Key}} (int \mbox{\hyperlink{classCipher_a15e421257e8944e9a79a80d4bfce49aa}{key}}, const string \&Text)
+\begin{DoxyCompactList}\small\item\em Проверяет валидность ключа шифрования \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{classCipher_a896c50a76b4f4f017d6f1093c78e2a75}{get\+Valid\+Open\+Text}} (string \&s)
+\begin{DoxyCompactList}\small\item\em Проверяет и нормализует открытый текст \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{classCipher_a781eb21a5c6ade296f04f5d77c21ab7b}{get\+Valid\+Cipher\+Text}} (string \&s, string \&open\+\_\+text)
+\begin{DoxyCompactList}\small\item\em Проверяет валидность зашифрованного текста \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classCipher_a15e421257e8944e9a79a80d4bfce49aa}\label{classCipher_a15e421257e8944e9a79a80d4bfce49aa} 
+int {\bfseries key}
+\begin{DoxyCompactList}\small\item\em Ключ шифрования -\/ количество столбцов в таблице \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс для шифрования методом маршрутной перестановки 
+
+Реализует табличное шифрование, где текст записывается в таблицу по строкам и считывается по столбцам в обратном порядке.
+
+Алгоритм работы\+:
+\begin{DoxyItemize}
+\item Текст разбивается на строки таблицы (количество строк = длина текста / ключ)
+\item Запись выполняется слева направо, сверху вниз
+\item Считывание выполняется снизу вверх, справа налево
+\item Для неполных блоков добавляются заполнители \textquotesingle{}0\textquotesingle{}
+\end{DoxyItemize}
+
+Особенности\+:
+\begin{DoxyItemize}
+\item Поддержка только английского алфавита
+\item Автоматическое удаление пробелов при шифровании
+\item Строгая валидация входных данных
+\item Использование динамических массивов для таблицы 
+\end{DoxyItemize}
+
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{classCipher_ae728d0917db639dd49638a268298391f}\label{classCipher_ae728d0917db639dd49638a268298391f} 
+\index{Cipher@{Cipher}!Cipher@{Cipher}}
+\index{Cipher@{Cipher}!Cipher@{Cipher}}
+\doxysubsubsection{\texorpdfstring{Cipher()}{Cipher()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Cipher\+::\+Cipher (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+Удаленный конструктор по умолчанию 
+
+Класс требует обязательной установки ключа и текста при создании \Hypertarget{classCipher_a0e48ed28c43a349aae6dc6bf5c6bb875}\label{classCipher_a0e48ed28c43a349aae6dc6bf5c6bb875} 
+\index{Cipher@{Cipher}!Cipher@{Cipher}}
+\index{Cipher@{Cipher}!Cipher@{Cipher}}
+\doxysubsubsection{\texorpdfstring{Cipher()}{Cipher()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Cipher\+::\+Cipher (\begin{DoxyParamCaption}\item[{int}]{skey,  }\item[{string}]{text }\end{DoxyParamCaption})}
+
+
+
+Конструктор с установкой ключа шифрования 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em skey} & Ключ шифрования (количество столбцов) \\
+\hline
+{\em text} & Текст для инициализации (используется для проверки ключа) \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если ключ невалиден\\
+\hline
+\end{DoxyExceptions}
+Пример использования\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{classCipher}{Cipher}}\ cipher(4,\ \textcolor{stringliteral}{"{}HELLO"{}});\ \textcolor{comment}{//\ Создание\ шифратора\ с\ 4\ столбцами}}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyParams}{Аргументы}
+{\em skey} & Ключ шифрования (количество столбцов) \\
+\hline
+{\em text} & Текст для инициализации (используется для проверки ключа) \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если ключ невалиден\\
+\hline
+\end{DoxyExceptions}
+Инициализирует объект шифратора с проверкой валидности ключа относительно предоставленного текста.
+
+\begin{DoxySeeAlso}{См. также}
+\doxylink{classCipher_ac4e25c059df480cff62202fdd7eb9443}{get\+Valid\+Key} 
+\end{DoxySeeAlso}
+
+
+\doxysubsection{Методы}
+\Hypertarget{classCipher_ad7382f76278da24d07997811f8d39805}\label{classCipher_ad7382f76278da24d07997811f8d39805} 
+\index{Cipher@{Cipher}!encryption@{encryption}}
+\index{encryption@{encryption}!Cipher@{Cipher}}
+\doxysubsubsection{\texorpdfstring{encryption()}{encryption()}}
+{\footnotesize\ttfamily string Cipher\+::encryption (\begin{DoxyParamCaption}\item[{string \&}]{text }\end{DoxyParamCaption})}
+
+
+
+Шифрует открытый текст методом маршрутной перестановки 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em text} & Текст для шифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Зашифрованная строка 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или содержит недопустимые символы\\
+\hline
+\end{DoxyExceptions}
+Алгоритм шифрования\+:
+\begin{DoxyEnumerate}
+\item Валидация и нормализация текста
+\item Создание таблицы key × (n/key) столбцов
+\item Запись текста в таблицу по строкам
+\item Считывание текста по столбцам справа налево
+\item Удаление символов-\/заполнителей \textquotesingle{}0\textquotesingle{}
+\end{DoxyEnumerate}
+
+Пример\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{string}\ encrypted\ =\ cipher.encryption(\textcolor{stringliteral}{"{}HELLO\ WORLD"{}});}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyParams}{Аргументы}
+{\em text} & Текст для шифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Зашифрованная строка 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или содержит недопустимые символы\\
+\hline
+\end{DoxyExceptions}
+Выполняет следующие шаги\+:
+\begin{DoxyEnumerate}
+\item Валидация и подготовка текста
+\item Создание динамической таблицы для записи текста
+\item Запись текста в таблицу по строкам (с заполнением \textquotesingle{}0\textquotesingle{})
+\item Считывание текста из таблицы по столбцам справа налево
+\item Освобождение памяти таблицы
+\item Удаление символов-\/заполнителей \textquotesingle{}0\textquotesingle{}
+\end{DoxyEnumerate}
+
+\begin{DoxyNote}{Заметки}
+Использует динамическое выделение памяти для таблицы 
+
+Пустые ячейки заполняются символом \textquotesingle{}0\textquotesingle{} 
+\end{DoxyNote}
+\begin{DoxySeeAlso}{См. также}
+\doxylink{classCipher_a896c50a76b4f4f017d6f1093c78e2a75}{get\+Valid\+Open\+Text} 
+\end{DoxySeeAlso}
+\Hypertarget{classCipher_a781eb21a5c6ade296f04f5d77c21ab7b}\label{classCipher_a781eb21a5c6ade296f04f5d77c21ab7b} 
+\index{Cipher@{Cipher}!getValidCipherText@{getValidCipherText}}
+\index{getValidCipherText@{getValidCipherText}!Cipher@{Cipher}}
+\doxysubsubsection{\texorpdfstring{getValidCipherText()}{getValidCipherText()}}
+{\footnotesize\ttfamily string Cipher\+::get\+Valid\+Cipher\+Text (\begin{DoxyParamCaption}\item[{string \&}]{s,  }\item[{string \&}]{open\+\_\+text }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Проверяет валидность зашифрованного текста 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Зашифрованный текст \\
+\hline
+{\em open\+\_\+text} & Исходный открытый текст (для проверки длины) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный зашифрованный текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если тексты не соответствуют требованиям\\
+\hline
+\end{DoxyExceptions}
+Требования\+:
+\begin{DoxyItemize}
+\item Длина шифртекста должна совпадать с длиной открытого текста
+\item Должен содержать только английские буквы
+\item Не должен быть пустым
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Зашифрованный текст \\
+\hline
+{\em open\+\_\+text} & Исходный открытый текст (для проверки длины) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный зашифрованный текст 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если длины текстов не совпадают\\
+\hline
+\end{DoxyExceptions}
+Основная проверка -\/ соответствие длины шифртекста длине открытого текста. Символьная валидация выполняется в вызывающем методе. \Hypertarget{classCipher_ac4e25c059df480cff62202fdd7eb9443}\label{classCipher_ac4e25c059df480cff62202fdd7eb9443} 
+\index{Cipher@{Cipher}!getValidKey@{getValidKey}}
+\index{getValidKey@{getValidKey}!Cipher@{Cipher}}
+\doxysubsubsection{\texorpdfstring{getValidKey()}{getValidKey()}}
+{\footnotesize\ttfamily int Cipher\+::get\+Valid\+Key (\begin{DoxyParamCaption}\item[{int}]{key,  }\item[{const string \&}]{Text }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Проверяет валидность ключа шифрования 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em key} & Предлагаемый ключ (количество столбцов) \\
+\hline
+{\em Text} & Текст для шифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный ключ 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если ключ невалиден\\
+\hline
+\end{DoxyExceptions}
+Требования к ключу\+:
+\begin{DoxyItemize}
+\item Должен быть в диапазоне \mbox{[}2, длина\+\_\+текста\mbox{]}
+\item Не может быть меньше 2
+\item Не может быть больше длины текста
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em key} & Предлагаемый ключ (количество столбцов) \\
+\hline
+{\em Text} & Текст для шифрования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный ключ 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если ключ невалиден\\
+\hline
+\end{DoxyExceptions}
+Ключ должен удовлетворять условиям\+:
+\begin{DoxyItemize}
+\item key \texorpdfstring{$>$}{>}= 2 (минимум 2 столбца)
+\item key \texorpdfstring{$<$}{<}= Text.\+length() (не больше длины текста)
+\end{DoxyItemize}
+
+Это обеспечивает корректное формирование таблицы для шифрования. \Hypertarget{classCipher_a896c50a76b4f4f017d6f1093c78e2a75}\label{classCipher_a896c50a76b4f4f017d6f1093c78e2a75} 
+\index{Cipher@{Cipher}!getValidOpenText@{getValidOpenText}}
+\index{getValidOpenText@{getValidOpenText}!Cipher@{Cipher}}
+\doxysubsubsection{\texorpdfstring{getValidOpenText()}{getValidOpenText()}}
+{\footnotesize\ttfamily string Cipher\+::get\+Valid\+Open\+Text (\begin{DoxyParamCaption}\item[{string \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Проверяет и нормализует открытый текст 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Исходный открытый текст \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный открытый текст без пробелов 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или содержит недопустимые символы\\
+\hline
+\end{DoxyExceptions}
+Особенности обработки\+:
+\begin{DoxyItemize}
+\item Удаляет все пробелы
+\item Проверяет наличие только английских букв
+\item Сохраняет оригинальный регистр символов
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Исходный открытый текст \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный открытый текст без пробелов 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пуст или содержит недопустимые символы\\
+\hline
+\end{DoxyExceptions}
+Выполняет\+:
+\begin{DoxyItemize}
+\item Проверку на пустоту
+\item Удаление пробелов
+\item Проверку на наличие только английских букв
+\item Сохранение оригинального регистра 
+\end{DoxyItemize}\Hypertarget{classCipher_a19118ae3179877c32934962fb92254fe}\label{classCipher_a19118ae3179877c32934962fb92254fe} 
+\index{Cipher@{Cipher}!transcript@{transcript}}
+\index{transcript@{transcript}!Cipher@{Cipher}}
+\doxysubsubsection{\texorpdfstring{transcript()}{transcript()}}
+{\footnotesize\ttfamily string Cipher\+::transcript (\begin{DoxyParamCaption}\item[{string \&}]{text,  }\item[{string \&}]{open\+\_\+text }\end{DoxyParamCaption})}
+
+
+
+Расшифровывает зашифрованный текст 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em text} & Зашифрованный текст \\
+\hline
+{\em open\+\_\+text} & Исходный открытый текст (для проверки длины) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Расшифрованная строка 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если тексты невалидны или длины не совпадают\\
+\hline
+\end{DoxyExceptions}
+Алгоритм расшифрования обратен алгоритму шифрования\+:
+\begin{DoxyEnumerate}
+\item Валидация шифртекста и открытого текста
+\item Создание таблицы key × (n/key) столбцов
+\item Запись шифртекста в таблицу по столбцам справа налево
+\item Считывание текста по строкам слева направо
+\item Удаление символов-\/заполнителей \textquotesingle{}0\textquotesingle{}
+\end{DoxyEnumerate}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em text} & Зашифрованный текст \\
+\hline
+{\em open\+\_\+text} & Исходный открытый текст (для проверки длины) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Расшифрованная строка 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если тексты невалидны или длины не совпадают\\
+\hline
+\end{DoxyExceptions}
+Выполняет обратное преобразование\+:
+\begin{DoxyEnumerate}
+\item Валидация обоих текстов
+\item Создание динамической таблицы
+\item Запись шифртекста в таблицу по столбцам справа налево
+\item Считывание текста из таблицы по строкам слева направо
+\item Освобождение памяти таблицы
+\item Удаление символов-\/заполнителей \textquotesingle{}0\textquotesingle{}
+\end{DoxyEnumerate}
+
+\begin{DoxyNote}{Заметки}
+Длина шифртекста должна совпадать с длиной открытого текста 
+
+Пустые ячейки заполняются символом \textquotesingle{}0\textquotesingle{} 
+\end{DoxyNote}
+\begin{DoxySeeAlso}{См. также}
+\doxylink{classCipher_a781eb21a5c6ade296f04f5d77c21ab7b}{get\+Valid\+Cipher\+Text} 
+\end{DoxySeeAlso}
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{TableRouteCipher_8h}{Table\+Route\+Cipher.\+h}}\item 
+\mbox{\hyperlink{TableRouteCipher_8cpp}{Table\+Route\+Cipher.\+cpp}}\end{DoxyCompactItemize}

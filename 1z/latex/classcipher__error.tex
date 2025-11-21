@@ -1,0 +1,81 @@
+\doxysection{Класс cipher\+\_\+error}
+\hypertarget{classcipher__error}{}\label{classcipher__error}\index{cipher\_error@{cipher\_error}}
+
+
+Класс исключений для ошибок шифрования  
+
+
+
+
+{\ttfamily \#include $<$mod\+Alpha\+Cipher.\+h$>$}
+
+
+
+Граф наследования\+:cipher\+\_\+error\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=203pt]{classcipher__error__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Граф связей класса cipher\+\_\+error\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=203pt]{classcipher__error__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classcipher__error_a9ba2f81af463a8ff742881d6bfcbd93f}{cipher\+\_\+error}} (const string \&what\+\_\+arg)
+\begin{DoxyCompactList}\small\item\em Конструктор с строковым параметром \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classcipher__error_a18cf27d9c2cd2538d3cb8f17e9a55f3e}{cipher\+\_\+error}} (const char \texorpdfstring{$\ast$}{*}what\+\_\+arg)
+\begin{DoxyCompactList}\small\item\em Конструктор с C-\/строкой \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс исключений для ошибок шифрования 
+
+Используется для обработки ошибок, связанных с невалидными ключами, текстами и другими проблемами при работе с шифром Гронсвельда. Наследует функциональность std\+::invalid\+\_\+argument. 
+
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{classcipher__error_a9ba2f81af463a8ff742881d6bfcbd93f}\label{classcipher__error_a9ba2f81af463a8ff742881d6bfcbd93f} 
+\index{cipher\_error@{cipher\_error}!cipher\_error@{cipher\_error}}
+\index{cipher\_error@{cipher\_error}!cipher\_error@{cipher\_error}}
+\doxysubsubsection{\texorpdfstring{cipher\_error()}{cipher\_error()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily cipher\+\_\+error\+::cipher\+\_\+error (\begin{DoxyParamCaption}\item[{const string \&}]{what\+\_\+arg }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Конструктор с строковым параметром 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em what\+\_\+arg} & Сообщение об ошибке в виде std\+::string \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classcipher__error_a18cf27d9c2cd2538d3cb8f17e9a55f3e}\label{classcipher__error_a18cf27d9c2cd2538d3cb8f17e9a55f3e} 
+\index{cipher\_error@{cipher\_error}!cipher\_error@{cipher\_error}}
+\index{cipher\_error@{cipher\_error}!cipher\_error@{cipher\_error}}
+\doxysubsubsection{\texorpdfstring{cipher\_error()}{cipher\_error()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily cipher\+\_\+error\+::cipher\+\_\+error (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{what\+\_\+arg }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Конструктор с C-\/строкой 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em what\+\_\+arg} & Сообщение об ошибке в виде C-\/строки \\
+\hline
+\end{DoxyParams}
+
+
+Объявления и описания членов класса находятся в файле\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{modAlphaCipher_8h}{mod\+Alpha\+Cipher.\+h}}\end{DoxyCompactItemize}

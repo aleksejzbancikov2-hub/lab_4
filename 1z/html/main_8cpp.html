@@ -1,0 +1,274 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Grons: Файл main.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Grons<span id="projectnumber">&#160;1.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл main.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Демонстрационная программа для тестирования шифра Гронсвельда  
+<a href="#details">Подробнее...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="modAlphaCipher_8h_source.html">modAlphaCipher.h</a>&quot;</code><br />
+<code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;locale&gt;</code><br />
+<code>#include &lt;codecvt&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для main.cpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="main_8cpp__incl.png" border="0" usemap="#amain_8cpp" alt=""/></div>
+<map name="amain_8cpp" id="amain_8cpp">
+<area shape="rect" title="Демонстрационная программа для тестирования шифра Гронсвельда" alt="" coords="384,5,467,31"/>
+<area shape="rect" href="modAlphaCipher_8h.html" title="Заголовочный файл для класса шифрования методом Гронсвельда" alt="" coords="221,79,363,104"/>
+<area shape="poly" title=" " alt="" coords="405,33,327,74,325,70,403,28"/>
+<area shape="rect" title=" " alt="" coords="362,152,435,177"/>
+<area shape="poly" title=" " alt="" coords="426,32,406,139,401,138,421,31"/>
+<area shape="rect" title=" " alt="" coords="460,152,521,177"/>
+<area shape="poly" title=" " alt="" coords="433,30,482,138,477,141,428,32"/>
+<area shape="rect" title=" " alt="" coords="488,79,568,104"/>
+<area shape="poly" title=" " alt="" coords="443,28,501,68,498,73,440,33"/>
+<area shape="rect" title=" " alt="" coords="176,152,227,177"/>
+<area shape="poly" title=" " alt="" coords="279,106,229,145,225,141,276,102"/>
+<area shape="rect" title=" " alt="" coords="251,152,338,177"/>
+<area shape="poly" title=" " alt="" coords="295,104,296,138,291,139,290,104"/>
+<area shape="rect" title=" " alt="" coords="5,152,64,177"/>
+<area shape="poly" title=" " alt="" coords="251,107,78,154,77,149,250,101"/>
+<area shape="rect" title=" " alt="" coords="89,152,151,177"/>
+<area shape="poly" title=" " alt="" coords="265,106,162,149,160,144,263,102"/>
+<area shape="poly" title=" " alt="" coords="311,102,371,142,368,147,308,106"/>
+<area shape="poly" title=" " alt="" coords="325,102,447,145,446,150,323,107"/>
+</map>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a24fe08b3438595c2d360524c91f740f1" id="r_a24fe08b3438595c2d360524c91f740f1"><td class="memItemLeft" align="right" valign="top">wstring&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8cpp.html#a24fe08b3438595c2d360524c91f740f1">string_to_wstring</a> (const string &amp;str)</td></tr>
+<tr class="memdesc:a24fe08b3438595c2d360524c91f740f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Преобразует std::string в std::wstring.  <br /></td></tr>
+<tr class="separator:a24fe08b3438595c2d360524c91f740f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9dfa37313f4fbe6da6208c037434345" id="r_ac9dfa37313f4fbe6da6208c037434345"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8cpp.html#ac9dfa37313f4fbe6da6208c037434345">wstring_to_string</a> (const wstring &amp;wstr)</td></tr>
+<tr class="memdesc:ac9dfa37313f4fbe6da6208c037434345"><td class="mdescLeft">&#160;</td><td class="mdescRight">Преобразует std::wstring в std::string.  <br /></td></tr>
+<tr class="separator:ac9dfa37313f4fbe6da6208c037434345"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c2b91e23a8fe2d27f38d87ae8b286b9" id="r_a9c2b91e23a8fe2d27f38d87ae8b286b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8cpp.html#a9c2b91e23a8fe2d27f38d87ae8b286b9">check</a> (const string &amp;Text, const string &amp;key, const bool destructCipherText=false)</td></tr>
+<tr class="memdesc:a9c2b91e23a8fe2d27f38d87ae8b286b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Тестирует работу шифра с заданными параметрами  <br /></td></tr>
+<tr class="separator:a9c2b91e23a8fe2d27f38d87ae8b286b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
+<tr class="memdesc:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Главная функция программы  <br /></td></tr>
+<tr class="separator:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Демонстрационная программа для тестирования шифра Гронсвельда </p>
+<p>Содержит функции для тестирования работы класса <a class="el" href="classmodAlphaCipher.html" title="Класс для шифрования и расшифрования текста методом Гронсвельда">modAlphaCipher</a> с различными входными данными и обработкой исключений. </p><dl class="section author"><dt>Автор</dt><dd>Жбанчиков </dd></dl>
+<dl class="section date"><dt>Дата</dt><dd>2025 </dd></dl>
+<dl class="section version"><dt>Версия</dt><dd>1.0 </dd></dl>
+</div><h2 class="groupheader">Функции</h2>
+<a id="a9c2b91e23a8fe2d27f38d87ae8b286b9" name="a9c2b91e23a8fe2d27f38d87ae8b286b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c2b91e23a8fe2d27f38d87ae8b286b9">&#9670;&#160;</a></span>check()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void check </td>
+          <td>(</td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>Text</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool&#160;</td>
+          <td class="paramname"><em>destructCipherText</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Тестирует работу шифра с заданными параметрами </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Text</td><td>Открытый текст для шифрования </td></tr>
+    <tr><td class="paramname">key</td><td>Ключ шифрования </td></tr>
+    <tr><td class="paramname">destructCipherText</td><td>Флаг для тестирования обработки ошибок (опционально)</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Выполняет полный цикл шифрования и расшифрования:</p><ol type="1">
+<li>Проверяет входные данные</li>
+<li>Создает объект шифратора</li>
+<li>Шифрует текст</li>
+<li>При необходимости модифицирует шифртекст для тестирования ошибок</li>
+<li>Расшифровывает текст</li>
+<li>Выводит результаты</li>
+</ol>
+<dl class="section note"><dt>Заметки</dt><dd>Если destructCipherText = true, модифицирует шифртекст для тестирования обработки некорректных данных при расшифровании. </dd></dl>
+
+</div>
+</div>
+<a id="ae66f6b31b5ad750f1fe042a706a4e3d4" name="ae66f6b31b5ad750f1fe042a706a4e3d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae66f6b31b5ad750f1fe042a706a4e3d4">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Главная функция программы </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Код возврата: 0 при успешном выполнении</dd></dl>
+<p>Выполняет серию тестов шифра с различными входными данными:</p><ul>
+<li>Корректные тексты и ключи</li>
+<li>Пустые ключи</li>
+<li>Тексты с цифрами и английскими буквами</li>
+<li>Намеренно испорченные шифртексты</li>
+</ul>
+<p>Тестовые сценарии покрывают основные случаи использования и обработку исключительных ситуаций. </p>
+
+</div>
+</div>
+<a id="a24fe08b3438595c2d360524c91f740f1" name="a24fe08b3438595c2d360524c91f740f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24fe08b3438595c2d360524c91f740f1">&#9670;&#160;</a></span>string_to_wstring()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">wstring string_to_wstring </td>
+          <td>(</td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>str</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Преобразует std::string в std::wstring. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">str</td><td>Строка для преобразования </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Wide string в кодировке UTF-8</dd></dl>
+<p>Используется для корректной работы с русскими символами. </p>
+
+</div>
+</div>
+<a id="ac9dfa37313f4fbe6da6208c037434345" name="ac9dfa37313f4fbe6da6208c037434345"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9dfa37313f4fbe6da6208c037434345">&#9670;&#160;</a></span>wstring_to_string()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">string wstring_to_string </td>
+          <td>(</td>
+          <td class="paramtype">const wstring &amp;&#160;</td>
+          <td class="paramname"><em>wstr</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Преобразует std::wstring в std::string. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">wstr</td><td>Wide string для преобразования </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Строка в кодировке UTF-8</dd></dl>
+<p>Используется для вывода wide string в стандартный поток. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>
